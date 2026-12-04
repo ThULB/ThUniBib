@@ -26,7 +26,7 @@
     </category>
     <category ID="DeGruyter">
       <label xml:lang="de" text="Transformationsvertrag De Gruyter"/>
-      <label xml:lang="en" text="Open Access Publishing Agrement De Gruyter"/>
+      <label xml:lang="en" text="Open Access Publishing Agreement De Gruyter"/>
     </category>
     <category ID="Frontiers">
       <label xml:lang="de" text="Publikationsvereinbarung Frontiers"/>
@@ -34,11 +34,11 @@
     </category>
     <category ID="Hogrefe">
       <label xml:lang="de" text="Transformationsvertrag Hogrefe"/>
-      <label xml:lang="en" text="Open Access Publishing Agrement Hogrefe"/>
+      <label xml:lang="en" text="Open Access Publishing Agreement Hogrefe"/>
     </category>
     <category ID="Sage">
       <label xml:lang="de" text="Transformationsvertrag Sage"/>
-      <label xml:lang="en" text="Open Access Publishing Agrement Sage"/>
+      <label xml:lang="en" text="Open Access Publishing Agreement Sage"/>
     </category>
     <category ID="TVF">
       <label xml:lang="de" text="Transformationsvertrag Taylor &amp; Francis"/>
