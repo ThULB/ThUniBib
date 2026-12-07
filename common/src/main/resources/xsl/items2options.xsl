@@ -8,6 +8,8 @@
   <xsl:param name="allSelectable" select="'false'" />
   <xsl:param name="omit-ancestor-or-self" />
 
+  <xsl:variable name="default-selected-option-for-class" select="document(concat('notnull:property:ThUniBib.XEditor.Classification.', .//items/@ID, '.default.option'))/entry"/>
+
   <xsl:variable name="editor.list.indent" select="'&#160;&#160;&#160;'" />
   <xsl:template match="items">
     <xsl:choose>
@@ -46,14 +48,21 @@
 		    </optgroup>
 	    </xsl:when>
 	    <xsl:otherwise>
-	        <option title="{$toolTip}">
-	          <xsl:if test="label[lang('x-disable')] and not($allSelectable='true')">
-		   	  	<xsl:attribute name="disabled"/>
-		   	  </xsl:if>
-		      <xsl:copy-of select="@*" />
-		      <xsl:value-of select="$indent" disable-output-escaping="yes" />
-		      <xsl:apply-templates select="." mode="label" />
-		    </option>
+        <option title="{$toolTip}">
+          <xsl:if test="label[lang('x-disable')] and not($allSelectable='true')">
+            <xsl:attribute name="disabled"/>
+          </xsl:if>
+
+          <xsl:if test="@value = $default-selected-option-for-class">
+            <xsl:attribute name="selected">
+              <xsl:value-of select="'selected'"/>
+            </xsl:attribute>
+          </xsl:if>
+
+          <xsl:copy-of select="@*"/>
+          <xsl:value-of select="$indent" disable-output-escaping="yes"/>
+          <xsl:apply-templates select="." mode="label"/>
+        </option>
 		    <xsl:apply-templates select="item">
 		      <xsl:with-param name="indent" select="concat($editor.list.indent,$indent)" />
 		    </xsl:apply-templates>
