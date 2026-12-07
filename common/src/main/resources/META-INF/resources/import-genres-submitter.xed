@@ -80,7 +80,7 @@
             </xed:bind>
           </div>
 
-          <div class="row mb-3">
+          <div class="row mb-3 thunibib-affiliation-checkbox-container">
             <xed:bind xpath="mods:affiliation[@authorityURI=concat($MCR.baseurl, 'classifications/isAffiliated')]">
               <div class="col-12 col">
                 <input type="checkbox" class="form-check-input" value="false"/>

@@ -34,6 +34,19 @@ $form-color: #251e52;
   height: calc(1.812rem + 2px);
 }
 
+.thunibib-affiliation-checkbox-container {
+  display: none;
+}
+
+
+//Identity Picker style fixes
+i.far.fa-arrow-alt-circle-right.fa-lg, i.far.fa-id-card.fa-lg, i.fas.fa-random.fa-flip-both {
+  color: $primary;
+}
+
+button#generate {
+  border-color: #ced4da
+}
 
 // Large devices (desktops) and below: <= 1200px
 @include media-breakpoint-down(lg) {

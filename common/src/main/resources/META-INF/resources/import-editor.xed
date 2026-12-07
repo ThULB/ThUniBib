@@ -206,6 +206,17 @@
         </div>
       </div>
     </xed:bind>
+
+    <!--
+      https://servicedesk.uni-jena.de/browse/FSU040THUL-14924
+
+      When user is in role administrator xed:modify does not work properly, so this is a work round which includes the
+      fundingType if and only the ThUniBib instance is the one of FH Erfurt.
+      -->
+    <xed:if test="$UBO.projectid.default = 'ubfhe'">
+      <xed:include ref="fundingType"/>
+    </xed:if>
+
   </xed:template>
 
   <xed:template id="genre">
@@ -453,7 +464,7 @@
             </xed:bind>
           </div>
 
-          <div class="row mb-3">
+          <div class="row mb-3 thunibib-affiliation-checkbox-container">
             <xed:bind xpath="mods:affiliation[@authorityURI=concat($MCR.baseurl, 'classifications/isAffiliated')]">
               <div class="col-12 col">
                 <input type="checkbox" class="form-check-input" value="false"/>
@@ -499,7 +510,7 @@
             </xed:bind>
           </div>
 
-          <div class="row mb-3">
+          <div class="row mb-3 thunibib-affiliation-checkbox-container">
             <xed:bind xpath="mods:affiliation[@authorityURI=concat($MCR.baseurl, 'classifications/isAffiliated')]">
               <div class="col-12 col">
                 <input type="checkbox" class="form-check-input" value="false"/>
@@ -545,7 +556,7 @@
             </xed:bind>
           </div>
 
-          <div class="row mb-3">
+          <div class="row mb-3 thunibib-affiliation-checkbox-container">
             <xed:bind xpath="mods:affiliation[@authorityURI=concat($MCR.baseurl, 'classifications/isAffiliated')]">
               <div class="col-12 col">
                 <input type="checkbox" class="form-check-input" value="false"/>
@@ -694,7 +705,7 @@
             </xed:bind>
           </div>
 
-          <div class="row mb-3">
+          <div class="row mb-3 thunibib-affiliation-checkbox-container">
             <xed:bind xpath="mods:affiliation[@authorityURI=concat($MCR.baseurl, 'classifications/isAffiliated')]">
               <div class="col-12 col">
                 <input type="checkbox" class="form-check-input" value="false"/>
@@ -1490,6 +1501,31 @@
           </option>
           <xed:include uri="xslStyle:items2options:classification:editor:-1:children:researchAreaKdsf"/>
         </select>
+        </div>
+
+        <div class="col col-sm-3 ps-0">
+          <div class="input-group">
+            <xed:controls/>
+          </div>
+        </div>
+      </div>
+    </xed:repeat>
+  </xed:template>
+
+  <xed:template id="fundingType">
+    <xed:repeat xpath="mods:classification[@classID='fundingType']" max="3">
+      <div class="row mb-3">
+        <label for="{xed:generate-id()}" class="col-12 col-sm-3 col-form-label text-sm-end">
+          <xed:output value="concat(i18n:translate('thunibib.funding.type'), ': ')"/>
+        </label>
+
+        <div class="col col-sm-6 pe-0">
+          <select id="{xed:generate-id()}" class="form-select">
+            <option value="">
+              <xed:output i18n="search.select"/>
+            </option>
+            <xed:include uri="xslStyle:genre-filter,items2options:classification:editor:-1:children:fundingType"/>
+          </select>
         </div>
 
         <div class="col col-sm-3 ps-0">
