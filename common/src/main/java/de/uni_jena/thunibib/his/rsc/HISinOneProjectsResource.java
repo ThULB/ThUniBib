@@ -16,9 +16,15 @@ import org.mycore.frontend.jersey.filter.access.MCRRestrictedAccess;
 
 import java.util.HashMap;
 
+import static de.uni_jena.thunibib.his.api.client.HISInOneClient.API_PATH;
+import static de.uni_jena.thunibib.his.api.client.HISInOneClient.HIS_IN_ONE_BASE_URL;
+import static jakarta.ws.rs.core.Response.Status.Family.SUCCESSFUL;
+
 @Path("/project")
 public class HISinOneProjectsResource {
     private static final Logger LOGGER = LogManager.getLogger(HISinOneProjectsResource.class);
+
+    private static final String PATH = "fs/res/project";
 
     @GET
     @MCRRestrictedAccess(MCRRequireLogin.class)
@@ -27,9 +33,10 @@ public class HISinOneProjectsResource {
         HashMap<String, String> p = new HashMap<>();
         p.put("q", q);
 
-        try (HISInOneClient client = HISinOneClientFactory.create(); Response resp = client.get("fs/res/project", p)) {
-            if (resp.getStatusInfo().getFamily() != Response.Status.Family.SUCCESSFUL) {
-                return Response.ok("[]").build();
+        try (HISInOneClient client = HISinOneClientFactory.create(); Response resp = client.get(PATH, p)) {
+            if (resp.getStatusInfo().getFamily() != SUCCESSFUL) {
+                logError(resp);
+                return Response.status(resp.getStatus()).entity("[]").build();
             }
 
             String json = resp.readEntity(String.class);
@@ -42,15 +49,20 @@ public class HISinOneProjectsResource {
     @Path("{projectId:.+}")
     @Produces(MediaType.APPLICATION_JSON)
     public Response getProject(@PathParam("projectId") String projectId) {
-        try (HISInOneClient client = HISinOneClientFactory.create();
-            Response resp = client.get("fs/res/project/" + projectId)) {
-
-            if (resp.getStatusInfo().getFamily() != Response.Status.Family.SUCCESSFUL) {
-                return Response.ok("{}").build();
+        try (HISInOneClient client = HISinOneClientFactory.create(); Response resp = client.get(PATH + projectId)) {
+            if (resp.getStatusInfo().getFamily() != SUCCESSFUL) {
+                logError(resp);
+                return Response.status(resp.getStatus()).entity("{}").build();
             }
 
             String json = resp.readEntity(String.class);
             return Response.ok(json).build();
         }
+    }
+
+    protected void logError(final Response resp) {
+        final int statusCode = resp.getStatusInfo().getStatusCode();
+        final String reasonPhrase = resp.getStatusInfo().getReasonPhrase();
+        LOGGER.error("{}: {} ({})", HIS_IN_ONE_BASE_URL + API_PATH + PATH, statusCode, reasonPhrase);
     }
 }
