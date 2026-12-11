@@ -1,5 +1,17 @@
 # Changelog
 
+## 2024.06.1
+- #43 [FSU040THUL-14528](https://servicedesk.uni-jena.de/plugins/servlet/desk/portal/140/FSU040THUL-14528) Pre-selection of publications during list import
+- #44 Add file `MappingKDSFPublikationstyp.csv` to resources
+- #45 [FSU040THUL-14630](https://servicedesk.uni-jena.de/plugins/servlet/desk/portal/140/FSU040THUL-14630) Publication year is not displayed when importing a DOI list
+- #46 [FSU040THUL-14686](https://servicedesk.uni-jena.de/plugins/servlet/desk/portal/140/FSU040THUL-14686) Added `origin_text` and `lang` to property `UBO.Export.Fields`
+- #47 Provide different link into HISinRES for Journals
+- #48 [ILM] Update `MappingKDSFPublikationstyp.csv`
+- #54 [FSU040THUL-14854](https://servicedesk.uni-jena.de/plugins/servlet/desk/portal/140/FSU040THUL-14854) Renaming of data field `OA-Publikationsweg`
+- #56 [FSU040THUL-14938](https://servicedesk.uni-jena.de/plugins/servlet/desk/portal/140/FSU040THUL-14938) UBE | Correction of a typo in fundingType
+- Bump `com.google.guava:guava` from `33.3.1-jre` to `33.7.1-jre`
+---
+
 ## 2026.10.22-2024.06.x
 - #29 Added `eduPersonAffiliation` to property `MCR.IdentityPicker.LDAP.identitySchema`
 - #30 [FSU040THUL-14226](https://servicedesk.uni-jena.de/plugins/servlet/desk/portal/140/FSU040THUL-14226) [WE] Update texts in `index.xed`
