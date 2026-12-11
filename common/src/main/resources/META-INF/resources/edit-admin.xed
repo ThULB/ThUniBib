@@ -19,7 +19,7 @@
 
         <xed:source uri="xslStyle:thunibib-mods-preprocessor:mcrobject:{$id}" />
         <xed:source uri="xslStyle:mods2mycoreobject,mods-preprocessor:session:{$key}" />
-        <xed:cancel url="servlets/MCRLockServlet?action=unlock&amp;id={$id}&amp;url=DozBibEntryServlet%3Fid={$id}" />
+        <xed:cancel url="servlets/MCRLockServlet?action=unlock&amp;id={$id}&amp;url={$MCR.baseurl}servlets/DozBibEntryServlet%3Fid={$id}" />
         <xed:cancel url="newPublication.xed" />
 
         <xed:post-processor xsl="thunibib-mods-postprocessor.xsl" />
